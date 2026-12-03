@@ -1,0 +1,15 @@
+# Serve a real HTTP 404 for unmatched paths instead of falling back to
+# index.html (the homepage). Without this, every typo'd or stale URL returns
+# HTTP 200 with the homepage's content — a soft 404 that Google can index as
+# an unlimited supply of homepage near-duplicates.
+#
+# This rule is evaluated only AFTER static files are matched, so every
+# prerendered route (dist/<route>/index.html) is served normally and only
+# genuinely unknown paths fall through to 404.html.
+#
+# NOTE: this is the Netlify/Cloudflare Pages `_redirects` convention. Verify it
+# takes effect after the first deploy:
+#   curl -o /dev/null -s -w "%{http_code}\n" https://homsofadecor.com/no-such-page
+# Expected: 404. If it still returns 200, this host uses a different mechanism
+# and the 404 must be configured in the hosting dashboard instead.
+/*  /404.html  404

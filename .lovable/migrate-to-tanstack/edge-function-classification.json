@@ -1,0 +1,14 @@
+{
+  "functions": [
+    { "name": "place-order", "classification": "internal-only (service-role)", "signal": "2 SERVICE_ROLE refs; RLS-bypassing order writes", "outcome": "left" },
+    { "name": "validate-coupon", "classification": "internal-only (service-role)", "signal": "2 SERVICE_ROLE refs", "outcome": "left" },
+    { "name": "lookup-order", "classification": "internal-only (service-role)", "signal": "1 SERVICE_ROLE ref", "outcome": "left" },
+    { "name": "save-abandoned-cart", "classification": "internal-only (service-role)", "signal": "2 SERVICE_ROLE refs, rate-limited", "outcome": "left" },
+    { "name": "blog-publish", "classification": "internal-only (service-role)", "signal": "1 SERVICE_ROLE ref, SSRF allow-list", "outcome": "left" },
+    { "name": "razorpay", "classification": "webhook receiver", "signal": "HMAC SHA-256 signature verification, fixed URL", "outcome": "left" },
+    { "name": "sitemap", "classification": "custom response", "signal": "serves XML at a fixed URL referenced by robots.txt", "outcome": "left" },
+    { "name": "gsc-analytics", "classification": "external OAuth credentials", "signal": "Google Search Console token exchange", "outcome": "left" },
+    { "name": "create-blog-post", "classification": "unknown", "signal": "0 internal call sites, no signature", "outcome": "left" },
+    { "name": "send-abandoned-cart-reminder", "classification": "unknown / scheduled", "signal": "0 internal call sites, reminder job", "outcome": "left" }
+  ]
+}

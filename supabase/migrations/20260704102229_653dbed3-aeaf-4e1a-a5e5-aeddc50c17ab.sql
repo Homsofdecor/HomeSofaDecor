@@ -1,0 +1,1 @@
+ALTER VIEW public.product_reviews_admin SET (security_invoker = true);

@@ -1,0 +1,32 @@
+# AI answer-engine crawlers, allowed explicitly.
+#
+# These already inherited "Allow: /" from the wildcard group below, but only by
+# omission. Naming them makes the intent durable: HOMSOFADECOR wants to be
+# citable in ChatGPT, Claude, Perplexity, Google AI Overviews and Apple
+# Intelligence, so a future "block the bots" edit to the wildcard group cannot
+# silently remove that visibility.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# /cart, /checkout, /account, /auth, /reset-password, /search, /track-order,
+# /thank-you and /order-confirmation/ used to be Disallow'd here too. Every
+# one of those pages already sends its own `noindex` meta tag (Cart.tsx,
+# Checkout.tsx, Account.tsx, Auth.tsx, ResetPassword.tsx, Search.tsx,
+# TrackOrder.tsx, ThankYou.tsx, OrderConfirmation.tsx) — Disallow-ing them
+# here as well only stops Googlebot from ever crawling in to see that tag,
+# which is exactly what produced Search Console's "Indexed, though blocked
+# by robots.txt" report on 2026-09-17. /admin/ stays blocked: it is an
+# authenticated app with no per-page noindex and nothing ever indexable.
+Sitemap: https://homsofadecor.com/sitemap.xml

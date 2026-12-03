@@ -1,0 +1,260 @@
+/* Font stylesheet moved to a <link> in __root.tsx's head - a CSS @import here
+   blocks on this whole file loading+parsing before the browser even learns
+   the Google Fonts URL exists, adding a full extra round-trip (measured: 863ms
+   of render-blocking time in the 2026-09-22 performance audit). */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition - ported from the pre-migration src/index.css
+ * (Tailwind v3) and tailwind.config.ts. HSL values preserved verbatim,
+ * wrapped in hsl() because v4 tokens are full colors, not raw triplets.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme {
+  /* ported from tailwind.config.ts fontFamily */
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+
+  /* ported from tailwind.config.ts keyframes/animation */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: hsl(60 20% 97%);
+  --foreground: hsl(240 28% 14%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(240 28% 14%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(240 28% 14%);
+  --primary: hsl(145 33% 26%);
+  --primary-foreground: hsl(60 20% 97%);
+  --secondary: hsl(34 64% 53%);
+  --secondary-foreground: hsl(240 28% 14%);
+  --muted: hsl(140 18% 95%);
+  --muted-foreground: hsl(240 5% 46%);
+  --accent: hsl(245 75% 51%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(140 14% 90%);
+  --input: hsl(140 14% 90%);
+  --ring: hsl(145 33% 26%);
+  --sidebar: hsl(140 18% 96%);
+  --sidebar-foreground: hsl(145 33% 26%);
+  --sidebar-primary: hsl(145 33% 26%);
+  --sidebar-primary-foreground: hsl(60 20% 97%);
+  --sidebar-accent: hsl(140 18% 93%);
+  --sidebar-accent-foreground: hsl(145 33% 26%);
+  --sidebar-border: hsl(140 14% 90%);
+  --sidebar-ring: hsl(245 75% 51%);
+}
+
+.dark {
+  --background: hsl(145 30% 6%);
+  --foreground: hsl(60 20% 95%);
+  --card: hsl(145 25% 10%);
+  --card-foreground: hsl(60 20% 95%);
+  --popover: hsl(145 25% 10%);
+  --popover-foreground: hsl(60 20% 95%);
+  --primary: hsl(145 40% 45%);
+  --primary-foreground: hsl(145 30% 6%);
+  --secondary: hsl(34 60% 58%);
+  --secondary-foreground: hsl(60 20% 95%);
+  --muted: hsl(145 20% 15%);
+  --muted-foreground: hsl(140 10% 60%);
+  --accent: hsl(245 70% 65%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 62% 30%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(145 20% 18%);
+  --input: hsl(145 20% 18%);
+  --ring: hsl(145 40% 45%);
+  --sidebar: hsl(145 30% 6%);
+  --sidebar-foreground: hsl(60 20% 95%);
+  --sidebar-primary: hsl(145 40% 45%);
+  --sidebar-primary-foreground: hsl(145 30% 6%);
+  --sidebar-accent: hsl(145 20% 15%);
+  --sidebar-accent-foreground: hsl(60 20% 95%);
+  --sidebar-border: hsl(145 20% 18%);
+  --sidebar-ring: hsl(245 70% 65%);
+}
+
+/* ported from tailwind.config.ts container config (center + 2rem padding, 2xl 1400px) */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= 640px) {
+    max-width: 640px;
+  }
+  @media (width >= 768px) {
+    max-width: 768px;
+  }
+  @media (width >= 1024px) {
+    max-width: 1024px;
+  }
+  @media (width >= 1280px) {
+    max-width: 1280px;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  img {
+    content-visibility: auto;
+  }
+}
+
+/* Hide scrollbar for testimonials */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Print styles */
+@media print {
+  header,
+  footer,
+  .no-print,
+  .whatsapp-float,
+  nav[aria-label="breadcrumb"] {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-friendly {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  @page {
+    margin: 1.5cm;
+  }
+}
+
+/* Respect the OS-level "reduce motion" preference site-wide - covers the
+   pulse rings on the floating contact button and WhatsApp button, dialog/
+   carousel transitions, hover scale/translate effects, and any other
+   Tailwind animation or transition utility, without having to opt each one
+   out individually. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
