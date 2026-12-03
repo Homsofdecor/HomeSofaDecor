@@ -1,0 +1,8 @@
+[build]
+  publish = "dist"
+
+[build.environment]
+  # Public Supabase project ID, URL, and anon/publishable key are intentionally
+  # embedded in the client and SSR bundles. Keep real secrets (e.g.
+  # SUPABASE_SERVICE_ROLE_KEY) out of this list so Netlify still scans for them.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_PROJECT_ID,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,VITE_SUPABASE_PROJECT_ID,VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY"
