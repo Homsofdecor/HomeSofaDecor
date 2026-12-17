@@ -1,5 +1,6 @@
 [build]
-  publish = "dist"
+  command = "npm run build"
+  publish = ".next"
 
 [build.environment]
   # Public Supabase project ID, URL, and anon/publishable key are intentionally
