@@ -12,8 +12,9 @@
 // OptimizedImage's local branch, which emits <picture> with AVIF -> WebP -> JPG
 // and a proper srcset. Mobile drops from ~79 KB to ~11 KB on the LCP element.
 //
-// Keep these paths in sync with the preload in index.html.
+// Keep these paths in sync with the LCP preload in src/app/layout.tsx.
 
+export const HERO_PREMIUM_LIVING = '/hero/hero-premium-living.jpg';
 export const HERO_CURVED_SECTIONAL = '/hero/hero-curved-sectional.jpg';
 export const HERO_LIVING_ROOM = '/hero/hero-living-room.jpg';
 export const HERO_TERRACOTTA = '/hero/hero-terracotta.jpg';

@@ -1,7 +1,7 @@
 import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 import { getGalleryMediaFn } from "@/lib/gallery.functions";
 
-const Gallery = lazyRouteComponent(() => import("@/pages/Gallery"));
+const Gallery = lazyRouteComponent(() => import("@/legacy-pages/Gallery"));
 
 function GalleryRoute() {
   return <Gallery initialData={Route.useLoaderData()} />;

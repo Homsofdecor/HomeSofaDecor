@@ -23,7 +23,7 @@ const WishlistButton = forwardRef<HTMLButtonElement, Props>(({ productId, classN
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(productId); }}
       aria-label={active ? 'Remove from wishlist' : 'Add to wishlist'}
       className={cn(
-        variant === 'overlay' && 'absolute top-2 left-2 h-9 w-9 rounded-full bg-background/90 hover:bg-background shadow-xs z-10',
+        variant === 'overlay' && 'absolute top-2 left-2 h-9 w-9 rounded-full bg-background/90 text-foreground hover:bg-background hover:text-primary shadow-xs z-10',
         className,
       )}
     >

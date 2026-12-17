@@ -1,0 +1,314 @@
+- generic [active] [ref=e1] [box=0,0,1280,5286]:
+  - region "Notifications (F8)" [box=0,0,1280,0]:
+    - list [box=860,688,420,32]
+  - region "Notifications alt+T" [box=0,0,1280,0]
+  - generic [ref=e2] [box=0,0,1280,5286]:
+    - link "Skip to main content" [ref=e3] [cursor=pointer] [box=-1,-1,1,1]:
+      - /url: "#main-content"
+    - generic [ref=e5] [box=0,0,1280,42]:
+      - generic [ref=e6] [box=16,13,395,17]:
+        - link "+91 9741194217" [ref=e7] [cursor=pointer] [box=16,13,98,17]:
+          - /url: tel:+919741194217
+        - link "+91 8217671742" [ref=e10] [cursor=pointer] [box=134,13,99,17]:
+          - /url: tel:+918217671742
+        - link "info@homsofadecor.com" [ref=e13] [cursor=pointer] [box=253,13,159,17]:
+          - /url: mailto:info@homsofadecor.com
+      - generic [ref=e17] [box=597,13,304,17]: 25/2, 10th Main Rd, 3rd Block, HBR Layout, Bengaluru
+      - generic [ref=e22] [box=1088,8,176,26]:
+        - link "Facebook" [ref=e23] [cursor=pointer] [box=1088,8,26,26]:
+          - /url: https://www.facebook.com/profile.php?id=100089919216245
+        - link "Instagram" [ref=e26] [cursor=pointer] [box=1118,8,26,26]:
+          - /url: https://instagram.com/homsofadecor
+        - link "YouTube" [ref=e29] [cursor=pointer] [box=1148,8,26,26]:
+          - /url: https://youtube.com/@homsofadecor
+        - link "Pinterest" [ref=e32] [cursor=pointer] [box=1178,8,26,26]:
+          - /url: https://www.pinterest.com/shoaibfaraz7860/?invite_code=549e455fd27340c1a8133df3fe290b2f&sender=951596733673135880
+        - link "LinkedIn" [ref=e35] [cursor=pointer] [box=1208,8,26,26]:
+          - /url: https://www.linkedin.com/in/shoaib-khan-429858317/
+        - link "X" [ref=e38] [cursor=pointer] [box=1238,8,26,26]:
+          - /url: https://x.com/ShoaibK58867369
+    - banner [ref=e41] [box=0,42,1280,72]:
+      - generic [ref=e43] [box=24,42,1232,71]:
+        - link "HomSofaDecor home" [ref=e44] [cursor=pointer] [box=24,54,223,47]:
+          - /url: ""
+          - img "HOMSOFADECOR" [ref=e46] [box=44,56,44,44]
+          - generic [ref=e47] [box=98,54,149,47]:
+            - generic [ref=e48] [box=98,54,149,34]: HomSofaDecor
+            - generic [ref=e49] [box=98,92,149,9]: Custom Sofa Studio
+        - navigation "Primary" [ref=e50] [box=319,62,550,32]:
+          - link "Home" [ref=e51] [cursor=pointer] [box=319,62,39,32]:
+            - /url: ""
+          - link "About Us" [ref=e52] [cursor=pointer] [box=390,62,59,32]:
+            - /url: about-homsofadecor
+          - button "Sofas" [ref=e54] [box=481,62,55,32]
+          - button "Services" [ref=e58] [box=568,62,74,32]
+          - link "Gallery" [ref=e61] [cursor=pointer] [box=674,62,46,32]:
+            - /url: gallery
+          - link "Blog" [ref=e62] [cursor=pointer] [box=753,62,30,32]:
+            - /url: blog
+          - link "Contact" [ref=e63] [cursor=pointer] [box=815,62,54,32]:
+            - /url: contact
+        - generic [ref=e64] [box=940,56,316,44]:
+          - button "Search" [ref=e65] [box=940,56,44,44]
+          - link "Shopping cart" [ref=e66] [cursor=pointer] [box=992,56,44,44]:
+            - /url: cart
+          - link "Login" [ref=e71] [cursor=pointer] [box=1044,60,83,36]:
+            - /url: auth
+          - link "Enquire Now" [ref=e72] [cursor=pointer] [box=1140,60,116,36]:
+            - /url: contact
+    - main [ref=e73] [box=0,114,1280,4303]:
+      - region "Featured collections" [ref=e74] [box=0,114,1280,640]:
+        - generic [ref=e75] [box=0,114,1280,640]:
+          - img "Premium Custom Sofas in Bengaluru" [ref=e77] [box=0,114,1280,640]
+          - generic [ref=e81] [box=32,245,672,378]:
+            - generic [ref=e82] [box=32,255,277,17]: Handcrafted in Bengaluru
+            - heading "Premium Custom Sofas in Bengaluru" [level=1] [ref=e84] [box=32,287,672,130]
+            - paragraph [ref=e85] [box=32,437,576,59]: Handcrafted comfort for your living space, built to order in our HBR Layout workshop.
+            - generic [ref=e86] [box=32,527,672,48]:
+              - link "Explore Collection" [ref=e87] [cursor=pointer] [box=32,527,219,48]:
+                - /url: products
+              - link "+91 9741194217" [ref=e88] [cursor=pointer] [box=263,527,172,48]:
+                - /url: tel:+919741194217
+      - paragraph [ref=e91] [box=208,790,864,112]:
+        - strong [ref=e92] [box=235,794,110,19]: Homsofadecor
+        - text: is a custom sofa manufacturer and furniture shop in
+        - link "HBR Layout, Bengaluru" [ref=e93] [cursor=pointer] [box=707,794,163,19]:
+          - /url: sofa-shop-hbr-layout
+        - text: . We craft
+        - link "L-shape sofas" [ref=e94] [cursor=pointer] [box=940,794,101,19]:
+          - /url: l-shape-sofa-bengaluru
+        - text: ","
+        - link "recliners" [ref=e95] [cursor=pointer] [box=211,822,61,19]:
+          - /url: recliner-sofa-bengaluru
+        - text: ","
+        - link "wooden sofas" [ref=e96] [cursor=pointer] [box=278,822,101,19]:
+          - /url: wooden-sofa-bengaluru
+        - text: ","
+        - link "sofa cum beds" [ref=e97] [cursor=pointer] [box=386,822,104,19]:
+          - /url: sofa-cum-bed-bengaluru
+        - text: ", and complete"
+        - link "sofa sets" [ref=e98] [cursor=pointer] [box=599,822,64,19]:
+          - /url: sofa-sets-bengaluru
+        - text: in leather, fabric, and velvet - starting at ₹12,000 with
+        - link "free delivery across Bengaluru" [ref=e99] [cursor=pointer] [box=238,822,831,47]:
+          - /url: sofa-delivery-bangalore-areas
+        - text: (Nagawara, Manyata Tech Park, Kalyan Nagar, Kammanahalli, Hennur, Banaswadi, Hebbal, Indiranagar, MG Road, Marathahalli, Jayanagar & more).
+      - generic [ref=e102] [box=16,979,1248,102]:
+        - generic [ref=e108] [box=105,1012,142,37]:
+          - paragraph [ref=e109] [box=105,1012,142,19]: 10+ Years Experience
+          - paragraph [ref=e110] [box=105,1033,142,16]: Trusted craftsmanship
+        - generic [ref=e118] [box=407,1012,172,37]:
+          - paragraph [ref=e119] [box=407,1012,172,19]: 5000+ Happy Customers
+          - paragraph [ref=e120] [box=407,1033,172,16]: Across Bengaluru
+        - generic [ref=e127] [box=708,1012,136,37]:
+          - paragraph [ref=e128] [box=708,1012,136,19]: 100% Customizable
+          - paragraph [ref=e129] [box=708,1033,136,16]: Your design, our craft
+        - generic [ref=e135] [box=1010,1012,119,37]:
+          - paragraph [ref=e136] [box=1010,1012,119,19]: Free Consultation
+          - paragraph [ref=e137] [box=1010,1033,119,16]: Expert guidance
+      - generic [ref=e140] [box=16,1201,1248,94]:
+        - paragraph [ref=e141] [box=16,1201,1248,17]: Browse By Category
+        - heading "Our Collections" [level=2] [ref=e142] [box=16,1228,1248,50]
+      - generic [ref=e154] [box=0,2265,1280,353]:
+        - generic [ref=e155] [box=16,2265,1248,94]:
+          - paragraph [ref=e156] [box=16,2265,1248,17]: Our Promise
+          - heading "Why Choose HOMSOFADECOR" [level=2] [ref=e157] [box=16,2292,1248,50]
+        - generic [ref=e159] [box=16,2407,1248,212]:
+          - generic [ref=e161] [box=17,2408,295,210]:
+            - heading "Master Craftsmen" [level=3] [ref=e167] [box=45,2508,239,28]
+            - paragraph [ref=e168] [box=45,2544,239,46]: 10+ years experience in handcrafting premium furniture
+          - generic [ref=e170] [box=334,2408,295,210]:
+            - heading "Premium Materials" [level=3] [ref=e175] [box=362,2508,239,28]
+            - paragraph [ref=e176] [box=362,2544,239,46]: Handpicked leather & fabrics for lasting quality
+          - generic [ref=e178] [box=651,2408,295,210]:
+            - heading "Custom Designs" [level=3] [ref=e184] [box=679,2508,239,28]
+            - paragraph [ref=e185] [box=679,2544,239,46]: Built to your exact specifications and style
+          - generic [ref=e187] [box=968,2408,295,210]:
+            - heading "Bengaluru's Trusted Name" [level=3] [ref=e194] [box=996,2508,239,28]
+            - paragraph [ref=e195] [box=996,2544,239,46]: 5000+ satisfied customers across the city
+      - generic [ref=e197] [box=0,2779,1280,441]:
+        - generic [ref=e198] [box=16,2779,1248,94]:
+          - paragraph [ref=e199] [box=16,2779,1248,17]: What We Offer
+          - heading "Our Services" [level=2] [ref=e200] [box=16,2806,1248,50]
+        - generic [ref=e202] [box=16,2921,1248,300]:
+          - generic [ref=e204] [box=17,2922,398,298]:
+            - heading "Custom Sofa Manufacturing" [level=3] [ref=e209] [box=49,3038,334,28]
+            - paragraph [ref=e210] [box=49,3078,334,46]: Get sofas built exactly to your specifications - any size, shape, material, or style.
+            - link "View service details" [ref=e211] [cursor=pointer] [box=133,3147,165,40]:
+              - /url: services/custom-sofa-manufacturing
+          - generic [ref=e213] [box=441,2922,398,298]:
+            - heading "Sofa Upholstery Services" [level=3] [ref=e219] [box=473,3038,334,28]
+            - paragraph [ref=e220] [box=473,3078,334,46]: Breathe new life into your existing furniture with expert re-upholstery and fabric work.
+            - link "View service details" [ref=e221] [cursor=pointer] [box=557,3147,165,40]:
+              - /url: services/sofa-upholstery
+          - generic [ref=e223] [box=865,2922,398,298]:
+            - heading "Complete Interior Work" [level=3] [ref=e228] [box=897,3038,334,28]
+            - paragraph [ref=e229] [box=897,3078,334,46]: End-to-end interior design and furniture solutions for homes and offices.
+            - link "View service details" [ref=e230] [cursor=pointer] [box=981,3147,165,40]:
+              - /url: services/interior-work
+      - generic [ref=e232] [box=0,3381,1280,220]:
+        - heading "Ready to Transform Your Living Space?" [level=2] [ref=e233] [box=16,3381,1248,50]
+        - paragraph [ref=e234] [box=384,3448,512,26]: Call us today for a free consultation and personalized quote.
+        - link "+91 9741194217" [ref=e235] [cursor=pointer] [box=562,3494,156,28]:
+          - /url: tel:+919741194217
+        - generic [ref=e238] [box=16,3554,1248,48]:
+          - link "Get Free Quote" [ref=e239] [cursor=pointer] [box=445,3554,176,48]:
+            - /url: contact
+          - link "Browse Collection" [ref=e240] [cursor=pointer] [box=638,3554,197,48]:
+            - /url: products
+      - generic [ref=e242] [box=256,3762,768,576]:
+        - generic [ref=e243] [box=272,3762,736,84]:
+          - paragraph [ref=e244] [box=272,3762,736,17]: Got Questions?
+          - heading "Frequently Asked Questions" [level=2] [ref=e245] [box=272,3788,736,40]
+        - generic [ref=e247] [box=272,3881,736,456]:
+          - heading [level=3] [ref=e249] [box=297,3882,686,64]:
+            - button "How much does a custom sofa cost in Bengaluru?" [ref=e250] [box=297,3882,686,64]
+          - heading [level=3] [ref=e254] [box=297,3960,686,64]:
+            - button "What materials do you use for sofa manufacturing?" [ref=e255] [box=297,3960,686,64]
+          - heading [level=3] [ref=e259] [box=297,4038,686,64]:
+            - button "Do you offer free delivery in HBR Layout and across Bengaluru?" [ref=e260] [box=297,4038,686,64]
+          - heading [level=3] [ref=e264] [box=297,4116,686,64]:
+            - button "How long does custom sofa manufacturing take?" [ref=e265] [box=297,4116,686,64]
+          - heading [level=3] [ref=e269] [box=297,4194,686,64]:
+            - button "Where is Homsofadecor's sofa showroom in Bengaluru?" [ref=e270] [box=297,4194,686,64]
+          - heading [level=3] [ref=e274] [box=297,4272,686,64]:
+            - button "What warranty do you offer on sofas and upholstery?" [ref=e275] [box=297,4272,686,64]
+    - contentinfo [ref=e278] [box=0,4417,1280,869]:
+      - generic [ref=e279] [box=0,4417,1280,869]:
+        - generic [ref=e280] [box=16,4481,1248,571]:
+          - generic [ref=e281] [box=16,4481,282,571]:
+            - generic [ref=e282] [box=16,4481,282,48]:
+              - img "HOMSOFADECOR" [ref=e284] [box=32,4481,136,48]
+              - generic [ref=e285] [box=176,4491,122,28]: HomSofaDecor
+            - paragraph [ref=e286] [box=16,4541,282,68]: Premium handcrafted sofas and furniture, made in Bengaluru with 10+ years of passion, precision, and craftsmanship.
+            - generic [ref=e287] [box=16,4629,282,32]:
+              - link "Facebook" [ref=e288] [cursor=pointer] [box=16,4629,32,32]:
+                - /url: https://www.facebook.com/profile.php?id=100089919216245
+              - link "Instagram" [ref=e291] [cursor=pointer] [box=60,4629,32,32]:
+                - /url: https://instagram.com/homsofadecor
+              - link "YouTube" [ref=e294] [cursor=pointer] [box=104,4629,32,32]:
+                - /url: https://youtube.com/@homsofadecor
+              - link "Pinterest" [ref=e297] [cursor=pointer] [box=148,4629,32,32]:
+                - /url: https://www.pinterest.com/shoaibfaraz7860/?invite_code=549e455fd27340c1a8133df3fe290b2f&sender=951596733673135880
+              - link "LinkedIn" [ref=e300] [cursor=pointer] [box=192,4629,32,32]:
+                - /url: https://www.linkedin.com/in/shoaib-khan-429858317/
+              - link "X" [ref=e303] [cursor=pointer] [box=236,4629,32,32]:
+                - /url: https://x.com/ShoaibK58867369
+          - generic [ref=e306] [box=338,4481,282,571]:
+            - heading "Company" [level=4] [ref=e307] [box=338,4481,282,28]
+            - list [ref=e308] [box=338,4525,282,230]:
+              - listitem [ref=e309] [box=338,4525,282,20]:
+                - link "About Homsofadecor" [ref=e310] [cursor=pointer] [box=338,4526,145,18]:
+                  - /url: about-homsofadecor
+              - listitem [ref=e311] [box=338,4555,282,20]:
+                - link "Founder - Shoaib Khan" [ref=e312] [cursor=pointer] [box=338,4556,150,18]:
+                  - /url: shoaib-khan-founder
+              - listitem [ref=e313] [box=338,4585,282,20]:
+                - link "Our Craftsmanship" [ref=e314] [cursor=pointer] [box=338,4586,126,18]:
+                  - /url: our-craftsmanship
+              - listitem [ref=e315] [box=338,4615,282,20]:
+                - link "Customer Reviews" [ref=e316] [cursor=pointer] [box=338,4616,123,18]:
+                  - /url: customer-reviews
+              - listitem [ref=e317] [box=338,4645,282,20]:
+                - link "Gallery" [ref=e318] [cursor=pointer] [box=338,4646,47,18]:
+                  - /url: gallery
+              - listitem [ref=e319] [box=338,4675,282,20]:
+                - link "Blog" [ref=e320] [cursor=pointer] [box=338,4676,31,18]:
+                  - /url: blog
+              - listitem [ref=e321] [box=338,4705,282,20]:
+                - link "HBR Layout Showroom" [ref=e322] [cursor=pointer] [box=338,4706,152,18]:
+                  - /url: sofa-shop-hbr-layout
+              - listitem [ref=e323] [box=338,4735,282,20]:
+                - link "Contact Us" [ref=e324] [cursor=pointer] [box=338,4736,74,18]:
+                  - /url: contact
+          - generic [ref=e325] [box=660,4481,282,571]:
+            - heading "Shop Sofas" [level=4] [ref=e326] [box=660,4481,282,28]
+            - list [ref=e327] [box=660,4525,282,269]:
+              - listitem [ref=e328] [box=660,4525,282,20]:
+                - link "Sofa Sets in Bengaluru" [ref=e329] [cursor=pointer] [box=660,4526,147,18]:
+                  - /url: sofa-sets-bengaluru
+              - listitem [ref=e330] [box=660,4555,282,20]:
+                - link "L-Shape Sofas" [ref=e331] [cursor=pointer] [box=660,4556,98,18]:
+                  - /url: l-shape-sofa-bengaluru
+              - listitem [ref=e332] [box=660,4585,282,20]:
+                - link "Recliner Sofas" [ref=e333] [cursor=pointer] [box=660,4586,94,18]:
+                  - /url: recliner-sofa-bengaluru
+              - listitem [ref=e334] [box=660,4615,282,20]:
+                - link "Wooden Sofas" [ref=e335] [cursor=pointer] [box=660,4616,98,18]:
+                  - /url: wooden-sofa-bengaluru
+              - listitem [ref=e336] [box=660,4645,282,20]:
+                - link "Sofa Cum Beds" [ref=e337] [cursor=pointer] [box=660,4646,102,18]:
+                  - /url: sofa-cum-bed-bengaluru
+              - listitem [ref=e338] [box=660,4675,282,20]:
+                - link "Custom Sofa Manufacturing" [ref=e339] [cursor=pointer] [box=660,4676,185,18]:
+                  - /url: custom-sofa-manufacturers-bengaluru
+              - listitem [ref=e340] [box=660,4705,282,20]:
+                - link "Sofa Upholstery" [ref=e341] [cursor=pointer] [box=660,4706,106,18]:
+                  - /url: sofa-upholstery-bengaluru
+              - listitem [ref=e342] [box=660,4735,282,20]:
+                - link "Sofa Price Guide" [ref=e343] [cursor=pointer] [box=660,4736,110,18]:
+                  - /url: sofa-set-price-bengaluru
+              - listitem [ref=e344] [box=660,4765,282,29]:
+                - link "→ Browse all products" [ref=e345] [cursor=pointer] [box=660,4775,147,18]:
+                  - /url: products
+          - generic [ref=e346] [box=982,4481,282,571]:
+            - heading "Customer Care" [level=4] [ref=e347] [box=982,4481,282,28]
+            - list [ref=e348] [box=982,4525,282,409]:
+              - listitem [ref=e349] [box=982,4525,282,20]:
+                - link "Request a Quote" [ref=e350] [cursor=pointer] [box=982,4526,112,18]:
+                  - /url: request-quote
+              - listitem [ref=e351] [box=982,4555,282,20]:
+                - link "Book Showroom Visit" [ref=e352] [cursor=pointer] [box=982,4556,142,18]:
+                  - /url: book-showroom-visit
+              - listitem [ref=e353] [box=982,4585,282,20]:
+                - link "Bengaluru Delivery" [ref=e354] [cursor=pointer] [box=982,4586,123,18]:
+                  - /url: sofa-delivery-bangalore-areas
+              - listitem [ref=e355] [box=982,4615,282,20]:
+                - link "Track Order" [ref=e356] [cursor=pointer] [box=982,4616,77,18]:
+                  - /url: track-order
+              - listitem [ref=e357] [box=982,4645,282,20]:
+                - link "FAQ" [ref=e358] [cursor=pointer] [box=982,4646,28,18]:
+                  - /url: faq
+              - listitem [ref=e359] [box=982,4675,282,20]:
+                - link "Shipping Policy" [ref=e360] [cursor=pointer] [box=982,4676,102,18]:
+                  - /url: shipping-policy
+              - listitem [ref=e361] [box=982,4705,282,20]:
+                - link "Returns & Refunds" [ref=e362] [cursor=pointer] [box=982,4706,121,18]:
+                  - /url: returns-policy
+              - listitem [ref=e363] [box=982,4735,282,73]:
+                - link "25/2, 10th Main Rd, 3rd Block, HBR Layout, Bengaluru, Karnataka 560043" [ref=e367] [cursor=pointer] [box=1006,4748,258,60]:
+                  - /url: https://www.google.com/maps/place/?q=place_id:ChIJwS7yt0QXrjsR69kKTP4plu8
+                  - text: 25/2, 10th Main Rd, 3rd Block, HBR Layout,Bengaluru, Karnataka 560043
+              - listitem [ref=e368] [box=982,4818,282,20]:
+                - link "+91 9741194217" [ref=e371] [cursor=pointer] [box=1006,4818,96,20]:
+                  - /url: tel:+919741194217
+              - listitem [ref=e372] [box=982,4848,282,20]:
+                - link "info@homsofadecor.com" [ref=e376] [cursor=pointer] [box=1006,4848,171,20]:
+                  - /url: mailto:info@homsofadecor.com
+              - listitem [ref=e377] [box=982,4878,282,56]:
+                - link "Review us on Google" [ref=e378] [cursor=pointer] [box=982,4882,163,28]:
+                  - /url: https://search.google.com/local/writereview?placeid=ChIJwS7yt0QXrjsR69kKTP4plu8
+                - link "See our Google reviews" [ref=e381] [cursor=pointer] [box=982,4918,134,16]:
+                  - /url: https://www.google.com/maps/place/?q=place_id:ChIJwS7yt0QXrjsR69kKTP4plu8
+            - generic [ref=e382] [box=982,4958,282,94]:
+              - heading "Newsletter" [level=5] [ref=e383] [box=982,4958,282,20]
+              - paragraph [ref=e384] [box=982,4982,282,16]: Get launch drops & 10% off your first order.
+              - generic [ref=e386] [box=982,5010,282,42]:
+                - textbox "Email address for newsletter" [ref=e390] [box=1015,5011,133,40]:
+                  - /placeholder: Your email address
+                - button "Subscribe" [ref=e391] [box=1148,5015,111,32]
+        - generic [ref=e396] [box=16,5125,1248,20]:
+          - generic [ref=e397] [box=278,5125,121,20]: Made in Bengaluru
+          - generic [ref=e398] [box=419,5125,4,20]: ·
+          - generic [ref=e399] [box=443,5125,128,20]: Custom-built sofas
+          - generic [ref=e400] [box=591,5125,4,20]: ·
+          - generic [ref=e401] [box=615,5125,166,20]: Showroom in HBR Layout
+          - generic [ref=e402] [box=801,5125,4,20]: ·
+          - generic [ref=e403] [box=825,5125,177,20]: 10+ years of craftsmanship
+        - generic [ref=e404] [box=16,5177,1248,45]:
+          - paragraph [ref=e405] [box=16,5202,303,20]: © 2026 HOMSOFADECOR. All rights reserved.
+          - generic [ref=e406] [box=1030,5202,234,20]:
+            - link "Privacy Policy" [ref=e407] [cursor=pointer] [box=1030,5202,90,20]:
+              - /url: privacy-policy
+            - link "Terms & Conditions" [ref=e408] [cursor=pointer] [box=1136,5202,128,20]:
+              - /url: terms

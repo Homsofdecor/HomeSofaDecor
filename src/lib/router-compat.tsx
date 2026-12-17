@@ -1,158 +1,96 @@
-/**
- * Router-compat shim - bridges @/lib/router-compat v6 call sites to
- * @tanstack/react-router without hand-rewriting every component.
- * This is the same load-bearing pattern used in Klar's dev-copy migration.
- */
+"use client";
+
+import NextLink from "next/link";
 import {
-  useNavigate as tsNavigate,
-  useLocation as tsLocation,
-  useParams as tsParams,
-  useSearch as tsSearch,
+  usePathname,
   useRouter,
-  Link as TSLink,
-  Navigate as TSNavigate,
-  Outlet as TSOutlet,
-} from "@tanstack/react-router";
-import { useMemo, useCallback, forwardRef, type ComponentProps, type ReactNode } from "react";
+  useSearchParams as useNextSearchParams,
+} from "next/navigation";
+import {
+  forwardRef,
+  memo,
+  useEffect,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
 
-// ---------- shared URL parsing ----------
+type LinkProps = Omit<ComponentProps<typeof NextLink>, "href"> & { to: string };
 
-function parseTo(to: string): { pathname: string; search?: Record<string, string>; hash?: string } {
-  const [beforeHash, hashStr] = (to ?? "").split("#");
-  const [pathname, searchStr] = beforeHash.split("?");
-  return {
-    // react-router keeps the current path for search-only ("?a=1") and
-    // hash-only ("#section") targets; TanStack's "." means current route.
-    pathname: pathname || ".",
-    search: searchStr ? Object.fromEntries(new URLSearchParams(searchStr)) : undefined,
-    hash: hashStr || undefined,
+/** Compatibility surface for the existing page components during the App Router migration. */
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
+  { to, ...props },
+  ref,
+) {
+  return <NextLink ref={ref} href={to} {...props} />;
+});
+
+export function useNavigate() {
+  const router = useRouter();
+  return (to: string, options?: { replace?: boolean }) => {
+    if (options?.replace) router.replace(to, { scroll: false });
+    else router.push(to, { scroll: false });
   };
 }
 
-// ---------- useNavigate ----------
-
-type NavigateOptions = { replace?: boolean; state?: unknown };
-
-type NavigateFn = {
-  (to: string | number, options?: NavigateOptions): void;
-  (delta: number): void;
-};
-
-export function useNavigate(): NavigateFn {
-  const tsNav = tsNavigate();
-  const router = useRouter();
-  return useCallback((to: string | number, options?: NavigateOptions) => {
-    if (typeof to === "number") {
-      router.history.go(to);
-      return;
-    }
-    const { pathname, search, hash } = parseTo(to);
-    tsNav({
-      to: pathname,
-      search: search as never,
-      hash,
-      state: options?.state as never,
-      replace: options?.replace,
-    });
-  }, [tsNav, router]) as NavigateFn;
-}
-
-// ---------- useLocation ----------
-
 export function useLocation() {
-  const loc = tsLocation();
-  return useMemo(
-    () => ({
-      pathname: loc.pathname,
-      search: loc.searchStr ? `?${loc.searchStr}` : "",
-      hash: loc.hash ?? "",
-      state: (loc.state ?? null) as unknown,
-      key: loc.pathname + (loc.searchStr ?? ""),
-    }),
-    [loc.pathname, loc.searchStr, loc.hash, loc.state],
-  );
+  const pathname = usePathname() || "/";
+  const search = typeof window === "undefined" ? "" : window.location.search;
+  const hash = typeof window === "undefined" ? "" : window.location.hash;
+  return { pathname, search, hash };
 }
 
-// ---------- useParams ----------
+function pathParams(pathname: string): Record<string, string | undefined> {
+  const parts = pathname.split("/").filter(Boolean);
+  const result: Record<string, string | undefined> = {};
+
+  if (["products", "category", "blog", "services"].includes(parts[0] ?? "")) {
+    result.slug = parts[1];
+  }
+  if (parts[0] === "account" && parts[1] === "orders") result.orderId = parts[2];
+  if (parts[0] === "order-confirmation") result.id = parts[1];
+  if (parts[0] === "admin" && parts[1] === "orders") result.id = parts[2];
+  if (parts[0] === "admin" && parts[1] === "blog" && parts[2] === "edit") result.id = parts[3];
+  if (parts[0] === "admin" && parts[1] === "products" && parts[2] === "edit") result.id = parts[3];
+
+  return result;
+}
 
 export function useParams<T extends Record<string, string | undefined> = Record<string, string | undefined>>(): T {
-  return tsParams({ strict: false } as never) as T;
+  return pathParams(usePathname() || "/") as T;
 }
-
-
-// ---------- useSearchParams (@/lib/router-compat compat) ----------
 
 export function useSearchParams(): [URLSearchParams, (init: URLSearchParams | Record<string, string> | ((prev: URLSearchParams) => URLSearchParams), opts?: { replace?: boolean }) => void] {
-  const loc = tsLocation();
-  const nav = tsNavigate();
   const router = useRouter();
-  const params = useMemo(() => new URLSearchParams(loc.searchStr ?? ""), [loc.searchStr]);
-  const setParams = useCallback(
-    (
-      init: URLSearchParams | Record<string, string> | ((prev: URLSearchParams) => URLSearchParams),
-      opts?: { replace?: boolean },
-    ) => {
-      // Functional updaters read the router's live location, not the render
-      // snapshot - react-router passes call-time params, and chained updates
-      // within one tick must see each other's writes.
-      const live = router.state.location;
-      const current = new URLSearchParams(live.searchStr ?? "");
-      const next =
-        typeof init === "function"
-          ? init(current)
-          : init instanceof URLSearchParams
-            ? init
-            : new URLSearchParams(init);
-      const searchObj: Record<string, string> = {};
-      next.forEach((v, k) => { searchObj[k] = v; });
-      nav({ to: live.pathname, search: searchObj as never, replace: opts?.replace });
-    },
-    [nav, router],
-  );
-  return [params, setParams];
+  const current = useNextSearchParams();
+  const pathname = usePathname() || "/";
+  const params = new URLSearchParams(current.toString());
+
+  const setSearchParams = (
+    init: URLSearchParams | Record<string, string> | ((prev: URLSearchParams) => URLSearchParams),
+    opts?: { replace?: boolean },
+  ) => {
+    const next = typeof init === "function"
+      ? init(new URLSearchParams(params))
+      : init instanceof URLSearchParams
+        ? init
+        : new URLSearchParams(init);
+    const query = next.toString();
+    const href = query ? `${pathname}?${query}` : pathname;
+    if (opts?.replace) router.replace(href, { scroll: false });
+    else router.push(href, { scroll: false });
+  };
+
+  return [params, setSearchParams];
 }
 
-// ---------- Link ----------
-
-type LinkProps = Omit<ComponentProps<typeof TSLink>, "to"> & {
-  to: string;
-  replace?: boolean;
-  state?: unknown;
-  children?: ReactNode;
-};
-
-export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  { to, replace, state, children, ...rest },
-  ref,
-) {
-  const { pathname, search, hash } = parseTo(to);
-  return (
-    <TSLink
-      ref={ref as never}
-      to={pathname as never}
-      search={search as never}
-      hash={hash}
-      replace={replace}
-      state={state as never}
-      {...((rest ?? {}) as Record<string, unknown>)}
-    >
-      {children}
-    </TSLink>
-  );
+export const Navigate = memo(function Navigate({ to, replace }: { to: string; replace?: boolean }) {
+  const navigate = useNavigate();
+  useEffect(() => navigate(to, { replace }), [navigate, replace, to]);
+  return null;
 });
 
-
-// ---------- Navigate ----------
-
-export function Navigate({ to, replace, state }: { to: string; replace?: boolean; state?: unknown }) {
-  const { pathname, search, hash } = parseTo(to);
-  return <TSNavigate to={pathname as never} search={search as never} hash={hash} state={state as never} replace={replace} />;
+export function Outlet({ children }: { children?: ReactNode }) {
+  return <>{children}</>;
 }
-
-// ---------- Outlet ----------
-
-export const Outlet = TSOutlet;
-
-// ---------- NavLink (minimal) ----------
 
 export const NavLink = Link;

@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from '@/lib/router-compat';
+import { useLocation } from '@/lib/router-compat';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
@@ -6,11 +6,6 @@ import ScriptInjector from '@/components/ScriptInjector';
 import InstallPrompt from '@/components/InstallPrompt';
 
 const FloatingEnquiry = lazy(() => import('@/components/FloatingEnquiry'));
-
-// Dedicated ad-traffic landing pages skip the site nav on purpose - every
-// exit from the page should be the page's own CTA, not a way back into the
-// full site.
-const NO_HEADER_PATHS = new Set(['/custom-sofa-quote']);
 
 // A second floating WhatsApp button used to render at the same time as
 // FloatingEnquiry (bottom-left vs bottom-right) - two floating contact
@@ -21,10 +16,9 @@ const NO_HEADER_PATHS = new Set(['/custom-sofa-quote']);
 // on product pages instead.
 const PRODUCT_DETAIL_PATH = /^\/products\/[^/]+$/;
 
-const PublicLayout = () => {
+const PublicLayout = ({ children }: { children?: React.ReactNode }) => {
   const [showFloats, setShowFloats] = useState(false);
   const { pathname } = useLocation();
-  const hideHeader = NO_HEADER_PATHS.has(pathname);
   const liftForStickyBar = PRODUCT_DETAIL_PATH.test(pathname);
   useEffect(() => {
     const w = window as any;
@@ -41,9 +35,9 @@ const PublicLayout = () => {
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-background focus:text-foreground focus:px-4 focus:py-2 focus:rounded focus:shadow-lg">
         Skip to main content
       </a>
-      {!hideHeader && <Header />}
+      <Header />
       <main id="main-content" className="flex-1">
-        <Outlet />
+        {children}
       </main>
       <Footer />
       {showFloats && (

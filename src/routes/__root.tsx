@@ -17,10 +17,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CartProvider } from "@/contexts/CartContext";
 import UrlNormalizer from "@/components/UrlNormalizer";
-import NotFound from "@/pages/NotFound";
+import NotFound from "@/legacy-pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { logClientIssueFn } from "@/lib/error-log.functions";
 import appCss from "../styles.css?url";
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
 // ported from index.html - GTM container
 const GTM_SNIPPET = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TMFD5D9Q');`;
@@ -59,18 +61,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://www.googletagmanager.com" },
-      { rel: "preconnect", href: "https://vqvupyzaqkpkypwxmvpl.supabase.co" },
+      ...(SUPABASE_URL ? [{ rel: "preconnect", href: SUPABASE_URL }] : []),
       // Was a CSS @import in styles.css - that blocks on the whole stylesheet
       // loading before the browser even learns this URL exists. As a <link>
       // it's discovered immediately from the initial HTML, in parallel with
       // the preconnects above (measured 863ms render-blocking savings).
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
       },
-      // The specific weights the 2026-09-22 audit measured causing layout
-      // shift on the homepage category heading/body text when the fallback
-      // font swaps to these after load - preloading shrinks that window.
       {
         rel: "preload",
         as: "font",
@@ -79,20 +78,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous",
       },
       {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2",
-        crossOrigin: "anonymous",
-      },
-      {
         // Homepage LCP preload - keep in sync with src/components/home/heroAssets.ts
         rel: "preload",
         as: "image",
         type: "image/avif",
-        href: "/hero/hero-curved-sectional-1200w.avif",
+        href: "/hero/hero-premium-living-1200w.avif",
         imageSrcSet:
-          "/hero/hero-curved-sectional-800w.avif 800w, /hero/hero-curved-sectional-1200w.avif 1200w, /hero/hero-curved-sectional-1600w.avif 1600w",
+          "/hero/hero-premium-living-800w.avif 800w, /hero/hero-premium-living-1200w.avif 1200w, /hero/hero-premium-living-1600w.avif 1600w",
         imageSizes: "100vw",
         fetchPriority: "high",
       },

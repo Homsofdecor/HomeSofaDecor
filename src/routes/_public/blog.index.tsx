@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getBlogPostsFn } from "@/lib/blog.functions";
-import Blog from "@/pages/Blog";
+import Blog from "@/legacy-pages/Blog";
 
 function BlogIndexRoute() {
   return <Blog initialData={Route.useLoaderData()} />;

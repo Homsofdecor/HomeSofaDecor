@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useServerFn } from '@tanstack/react-start';
+import { useServerFn } from '@/lib/use-server-fn';
 import { supabase } from '@/integrations/supabase/client';
-import { notifyAdminFn } from '@/lib/notify.functions';
+import { notifyAdminFn } from '@/lib/next-actions';
 import { toast } from 'sonner';
 import { X, MessageCircle, Send, User, Phone, Mail, MessageSquare } from 'lucide-react';
 import ThankYouDialog from './ThankYouDialog';

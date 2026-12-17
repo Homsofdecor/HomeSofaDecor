@@ -3,5 +3,5 @@ import { noindexHeaders } from "@/lib/noindex-headers";
 
 export const Route = createFileRoute("/thank-you-sofa")({
   headers: noindexHeaders,
-  component: lazyRouteComponent(() => import("@/pages/ads/SofaThankYou")),
+  component: lazyRouteComponent(() => import("@/legacy-pages/ads/SofaThankYou")),
 });

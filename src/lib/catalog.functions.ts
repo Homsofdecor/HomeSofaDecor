@@ -83,9 +83,20 @@ export const getProductListingFn = createServerFn({ method: "GET" }).handler(asy
 export const getHomePageDataFn = createServerFn({ method: "GET" }).handler(async () => {
   const { getPublicReadSupabase } = await import("@/integrations/supabase/public-read.server");
   const supabase = await getPublicReadSupabase();
-  const [{ data: categories }, { data: featuredProducts }] = await Promise.all([
+  const [categoryResult, productResult] = await Promise.all([
     supabase.from("categories").select("*").eq("is_active", true).order("display_order"),
     supabase.from("products").select("*").eq("is_featured", true).eq("is_active", true).limit(8),
   ]);
-  return { categories: categories || [], featuredProducts: featuredProducts || [] };
+
+  if (categoryResult.error) {
+    console.error("homepage categories query failed", categoryResult.error);
+  }
+  if (productResult.error) {
+    console.error("homepage featured products query failed", productResult.error);
+  }
+
+  return {
+    categories: categoryResult.error ? undefined : categoryResult.data ?? [],
+    featuredProducts: productResult.error ? undefined : productResult.data ?? [],
+  };
 });

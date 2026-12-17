@@ -1,11 +1,16 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { PLACEHOLDER_IMAGES } from '@/lib/placeholders';
+import { normalizeImageSource } from '@/lib/image-url';
 
 interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallback?: string;
   fetchPriority?: 'high' | 'low' | 'auto';
   hero?: boolean;
+  mobileSrc?: string;
 }
+
+const IMAGE_TIMEOUT_MS = 9000;
+const LAST_RESORT_SRC = '/placeholder.svg';
 
 const buildUnsplashUrl = (src: string, width: number) => {
   if (!src.includes('images.unsplash.com')) return src;
@@ -19,7 +24,7 @@ const isUnsplash = (src: string) => src.includes('images.unsplash.com');
 // Public storage URLs match: /storage/v1/object/public/<bucket>/<path>
 // We rewrite them to /storage/v1/render/image/public/<bucket>/<path>?width=...&format=webp&quality=75
 const isSupabaseStorage = (src: string) =>
-  /\/storage\/v1\/object\/public\//.test(src);
+  /\/storage\/v1\/object\/public\//i.test(src);
 
 const buildSupabaseUrl = (src: string, width: number) => {
   const transformed = src.replace(
@@ -44,20 +49,99 @@ const swapExt = (src: string, ext: string, width?: number) => {
 const buildLocalSet = (src: string, ext: 'avif' | 'webp', widths: number[]) =>
   widths.map(w => `${swapExt(src, ext, w)} ${w}w`).join(', ');
 
-const OptimizedImage = React.memo(({ fallback, src, alt, className, loading, fetchPriority, hero = false, ...props }: OptimizedImageProps) => {
-  const originalSrc = src || fallback || PLACEHOLDER_IMAGES.productDefault;
-  const [imgSrc, setImgSrc] = useState(originalSrc);
-  const [failed, setFailed] = useState(false);
+type Stage = 'primary' | 'fallback' | 'placeholder';
 
-  const handleError = () => {
-    if (!failed) {
-      setFailed(true);
-      setImgSrc(fallback || PLACEHOLDER_IMAGES.productDefault);
+const OptimizedImage = React.memo(({ fallback, src, alt, className, loading, fetchPriority, hero = false, mobileSrc, onLoad, onError, ...props }: OptimizedImageProps) => {
+  const fallbackSrc = normalizeImageSource(fallback || PLACEHOLDER_IMAGES.productDefault);
+  const originalSrc = normalizeImageSource(typeof src === 'string' ? src : fallbackSrc);
+  const originalMobileSrc = normalizeImageSource(mobileSrc);
+  const [imgSrc, setImgSrc] = useState(originalSrc);
+  const [useOriginalStorageUrl, setUseOriginalStorageUrl] = useState(false);
+  const [stage, setStage] = useState<Stage>('primary');
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const loadedRef = useRef(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearTimer = useCallback(() => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    loadedRef.current = false;
+    clearTimer();
+    setImgSrc(originalSrc);
+    setUseOriginalStorageUrl(false);
+    setStage('primary');
+  }, [originalSrc, fallbackSrc, clearTimer]);
+
+  const advanceFallback = useCallback(() => {
+    if (stage === 'placeholder') return;
+    if (stage === 'primary') {
+      if (!useOriginalStorageUrl && isSupabaseStorage(imgSrc)) {
+        setUseOriginalStorageUrl(true);
+        return;
+      }
+      setStage('fallback');
+      setImgSrc(fallbackSrc);
+      return;
+    }
+    setStage('placeholder');
+    setImgSrc(LAST_RESORT_SRC);
+  }, [stage, useOriginalStorageUrl, imgSrc, fallbackSrc]);
+
+  const handleError = useCallback((e: React.SyntheticEvent<HTMLImageElement>) => {
+    clearTimer();
+    advanceFallback();
+    if (onError) onError(e);
+  }, [advanceFallback, clearTimer, onError]);
+
+  const handleLoad = useCallback((e: React.SyntheticEvent<HTMLImageElement>) => {
+    loadedRef.current = true;
+    clearTimer();
+    if (onLoad) onLoad(e);
+  }, [clearTimer, onLoad]);
+
+  // Lazy images below the fold must not trip the timeout before they are even
+  // requested, so the watchdog only arms once the element nears the viewport.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img || typeof window === 'undefined' || stage === 'placeholder') return;
+    if (img.complete && img.naturalWidth > 0) {
+      loadedRef.current = true;
+      return;
+    }
+    const arm = () => {
+      if (loadedRef.current || timerRef.current !== null) return;
+      timerRef.current = setTimeout(() => {
+        timerRef.current = null;
+        if (!loadedRef.current) advanceFallback();
+      }, IMAGE_TIMEOUT_MS);
+    };
+    if (!('IntersectionObserver' in window)) {
+      arm();
+      return () => clearTimer();
+    }
+    const io = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          arm();
+          io.disconnect();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+    io.observe(img);
+    return () => {
+      io.disconnect();
+      clearTimer();
+    };
+  }, [imgSrc, useOriginalStorageUrl, stage, advanceFallback, clearTimer]);
 
   const unsplash = isUnsplash(imgSrc);
-  const supa = !unsplash && isSupabaseStorage(imgSrc);
+  const supa = !unsplash && !useOriginalStorageUrl && isSupabaseStorage(imgSrc);
   const local = !unsplash && !supa && LOCAL_RASTER.test(imgSrc) && LOCAL_EXT.test(imgSrc);
   const finalLoading = loading ?? (hero ? 'eager' : 'lazy');
   const finalPriority = fetchPriority ?? (hero ? 'high' : 'auto');
@@ -78,21 +162,32 @@ const OptimizedImage = React.memo(({ fallback, src, alt, className, loading, fet
 
   if (local) {
     const responsive = RESPONSIVE_DIRS.test(imgSrc);
-    const widths = hero ? [800, 1200, 1600] : [400, 800, 1200];
+    const widths = hero || /^\/hero\//i.test(imgSrc) ? [800, 1200, 1600] : [400, 800, 1200];
     const avifSet = responsive ? buildLocalSet(imgSrc, 'avif', widths) : swapExt(imgSrc, 'avif');
     const webpSet = responsive ? buildLocalSet(imgSrc, 'webp', widths) : swapExt(imgSrc, 'webp');
     const sizes = hero ? '100vw' : '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw';
     return (
-      <picture>
+      // display: contents keeps the <img> in the parent's layout flow - otherwise
+      // the inline <picture> wrapper collapses intrinsic sizing and w-full/h-full
+      // images get letterboxed inside their aspect-ratio containers.
+      <picture className="contents">
+        {originalMobileSrc && LOCAL_RASTER.test(originalMobileSrc) && (
+          <>
+            <source media="(max-width: 639px)" type="image/avif" srcSet={buildLocalSet(originalMobileSrc, 'avif', [800, 1200, 1600])} sizes="100vw" />
+            <source media="(max-width: 639px)" type="image/webp" srcSet={buildLocalSet(originalMobileSrc, 'webp', [800, 1200, 1600])} sizes="100vw" />
+          </>
+        )}
         <source type="image/avif" srcSet={avifSet} sizes={responsive ? sizes : undefined} />
         <source type="image/webp" srcSet={webpSet} sizes={responsive ? sizes : undefined} />
         <img
+          ref={imgRef}
           src={imgSrc}
           alt={alt || ''}
           className={className}
           loading={finalLoading}
           decoding="async"
-          {...({ fetchpriority: finalPriority } as any)}
+          fetchPriority={finalPriority}
+          onLoad={handleLoad}
           onError={handleError}
           {...props}
         />
@@ -102,6 +197,7 @@ const OptimizedImage = React.memo(({ fallback, src, alt, className, loading, fet
 
   return (
     <img
+      ref={imgRef}
       src={finalSrc}
       srcSet={finalSrcSet}
       sizes={finalSizes}
@@ -109,7 +205,8 @@ const OptimizedImage = React.memo(({ fallback, src, alt, className, loading, fet
       className={className}
       loading={finalLoading}
       decoding="async"
-      {...({ fetchpriority: finalPriority } as any)}
+      fetchPriority={finalPriority}
+      onLoad={handleLoad}
       onError={handleError}
       {...props}
     />

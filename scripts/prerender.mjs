@@ -87,7 +87,7 @@ const canonicalStaticRoutes = [
 const aliasRoutes = {
   "/wood-polishing": "/services/wood-polishing",
   "/wooden-polishing": "/services/wood-polishing",
-  // Legacy landing pages superseded by the longer src/pages/landing/ versions.
+  // Legacy landing pages superseded by the longer src/legacy-pages/landing/ versions.
   "/custom-sofas-bengaluru": "/custom-sofa-manufacturers-bengaluru",
   "/sofas-in-bengaluru": "/sofa-sets-bengaluru",
   // /portfolio renders the same component as /gallery.

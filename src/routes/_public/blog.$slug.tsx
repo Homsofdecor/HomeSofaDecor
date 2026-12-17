@@ -4,7 +4,7 @@ import { Link } from "@/lib/router-compat";
 import SEOHead from "@/components/SEOHead";
 import { getBlogPostBySlugFn } from "@/lib/blog.functions";
 
-import BlogPost from "@/pages/BlogPost";
+import BlogPost from "@/legacy-pages/BlogPost";
 
 export const Route = createFileRoute("/_public/blog/$slug")({
   loader: async ({ params }) => {

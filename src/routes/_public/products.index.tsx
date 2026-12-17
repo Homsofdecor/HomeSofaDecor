@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getProductListingFn } from "@/lib/catalog.functions";
-import Products from "@/pages/Products";
+import Products from "@/legacy-pages/Products";
 
 export const Route = createFileRoute("/_public/products/")({
   loader: () => getProductListingFn(),

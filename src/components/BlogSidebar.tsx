@@ -7,6 +7,8 @@ import { Phone, Search } from 'lucide-react';
 import { format } from 'date-fns';
 import { useState } from 'react';
 import { PHONE_PRIMARY_TEL } from '@/config/business';
+import OptimizedImage from '@/components/OptimizedImage';
+import { PLACEHOLDER_IMAGES } from '@/lib/placeholders';
 
 interface BlogSidebarProps {
   onSearch?: (query: string) => void;
@@ -105,7 +107,7 @@ const BlogSidebar = ({ onSearch, searchQuery = '' }: BlogSidebarProps) => {
                 <li key={post.id}>
                   <Link to={`/blog/${post.slug}`} className="flex gap-3 group">
                     {post.featured_image && (
-                      <img src={post.featured_image} alt={post.title} className="w-16 h-12 object-cover rounded flex-shrink-0" />
+                      <OptimizedImage src={post.featured_image} fallback={PLACEHOLDER_IMAGES.blogDefault} alt={post.title} className="w-16 h-12 object-cover rounded flex-shrink-0" />
                     )}
                     <div>
                       <p className="text-sm font-medium text-foreground group-hover:text-secondary transition-colors line-clamp-2">{post.title}</p>

@@ -4,7 +4,7 @@ import { Link } from "@/lib/router-compat";
 import { getProductBySlugFn } from "@/lib/products.functions";
 import SEOHead from "@/components/SEOHead";
 
-import ProductDetail from "@/pages/ProductDetail";
+import ProductDetail from "@/legacy-pages/ProductDetail";
 
 export const Route = createFileRoute("/_public/products/$slug")({
   loader: async ({ params }) => {

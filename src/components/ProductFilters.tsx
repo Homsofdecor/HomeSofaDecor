@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { ChevronDown, X } from 'lucide-react';
+import { ChevronDown, X, SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
 
 const MATERIALS = ['Leather', 'Fabric', 'Velvet', 'Leatherette', 'Wood'];
@@ -63,47 +63,49 @@ const ProductFilters = ({ hideCategoryFilter = false }: ProductFiltersProps) => 
   };
 
   const hasFilters = selectedCategories.length > 0 || selectedMaterials.length > 0 || selectedSeating.length > 0 || priceMin || priceMax;
+  const activeCount = selectedCategories.length + selectedMaterials.length + selectedSeating.length + (priceMin ? 1 : 0) + (priceMax ? 1 : 0);
 
   const filterContent = (
     <div className="space-y-6">
       {!hideCategoryFilter && categories && categories.length > 0 && (
         <FilterSection title="Category">
           {categories.map(c => (
-            <label key={c.id} className="flex items-center gap-2 cursor-pointer">
+            <label key={c.id} className="flex items-center gap-2.5 cursor-pointer group">
               <Checkbox checked={selectedCategories.includes(c.id)} onCheckedChange={() => toggleParam('category', c.id)} />
-              <span className="text-sm text-foreground">{c.name}</span>
+              <span className="text-sm text-foreground/85 group-hover:text-primary transition-colors">{c.name}</span>
             </label>
           ))}
         </FilterSection>
       )}
 
       <FilterSection title="Price Range">
-        <div className="flex gap-2">
-          <Input type="number" placeholder="Min" value={priceMin} onChange={e => setParam('price_min', e.target.value)} className="h-9" />
-          <Input type="number" placeholder="Max" value={priceMax} onChange={e => setParam('price_max', e.target.value)} className="h-9" />
+        <div className="flex items-center gap-2">
+          <Input type="number" placeholder="Min" value={priceMin} onChange={e => setParam('price_min', e.target.value)} className="h-9 rounded-lg" aria-label="Minimum price" />
+          <span className="text-muted-foreground text-xs">-</span>
+          <Input type="number" placeholder="Max" value={priceMax} onChange={e => setParam('price_max', e.target.value)} className="h-9 rounded-lg" aria-label="Maximum price" />
         </div>
       </FilterSection>
 
       <FilterSection title="Material">
         {MATERIALS.map(m => (
-          <label key={m} className="flex items-center gap-2 cursor-pointer">
+          <label key={m} className="flex items-center gap-2.5 cursor-pointer group">
             <Checkbox checked={selectedMaterials.includes(m)} onCheckedChange={() => toggleParam('material', m)} />
-            <span className="text-sm text-foreground">{m}</span>
+            <span className="text-sm text-foreground/85 group-hover:text-primary transition-colors">{m}</span>
           </label>
         ))}
       </FilterSection>
 
       <FilterSection title="Seating Capacity">
         {SEATING.map(s => (
-          <label key={s} className="flex items-center gap-2 cursor-pointer">
+          <label key={s} className="flex items-center gap-2.5 cursor-pointer group">
             <Checkbox checked={selectedSeating.includes(s)} onCheckedChange={() => toggleParam('seating', s)} />
-            <span className="text-sm text-foreground">{s}</span>
+            <span className="text-sm text-foreground/85 group-hover:text-primary transition-colors">{s}</span>
           </label>
         ))}
       </FilterSection>
 
       {hasFilters && (
-        <Button variant="outline" size="sm" onClick={clearAll} className="w-full">
+        <Button variant="outline" size="sm" onClick={clearAll} className="w-full rounded-full">
           <X className="h-4 w-4 mr-1" /> Clear All Filters
         </Button>
       )}
@@ -113,27 +115,36 @@ const ProductFilters = ({ hideCategoryFilter = false }: ProductFiltersProps) => 
   return (
     <>
       {/* Mobile */}
-      <div className="lg:hidden mb-4">
+      <div className="lg:hidden">
         <Collapsible open={mobileOpen} onOpenChange={setMobileOpen}>
           <CollapsibleTrigger asChild>
-            <Button variant="outline" className="w-full justify-between">
-              Filters {hasFilters && `(${selectedCategories.length + selectedMaterials.length + selectedSeating.length + (priceMin ? 1 : 0) + (priceMax ? 1 : 0)})`}
+            <Button variant="outline" className="w-full justify-between rounded-full h-10 bg-card">
+              <span className="inline-flex items-center gap-2">
+                <SlidersHorizontal className="h-4 w-4" />
+                Filters {activeCount > 0 && `(${activeCount})`}
+              </span>
               <ChevronDown className={`h-4 w-4 transition-transform ${mobileOpen ? 'rotate-180' : ''}`} />
             </Button>
           </CollapsibleTrigger>
-          <CollapsibleContent className="pt-4">{filterContent}</CollapsibleContent>
+          <CollapsibleContent>
+            <div className="mt-3 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">{filterContent}</div>
+          </CollapsibleContent>
         </Collapsible>
       </div>
       {/* Desktop sidebar */}
-      <div className="hidden lg:block w-64 shrink-0">{filterContent}</div>
+      <aside className="hidden lg:block w-64 shrink-0">
+        <div className="sticky top-24 rounded-2xl border border-border/70 bg-card p-5 shadow-[0_18px_45px_-32px_rgba(24,46,36,0.45)]">
+          {filterContent}
+        </div>
+      </aside>
     </>
   );
 };
 
 const FilterSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div>
-    <Label className="text-sm font-semibold text-foreground mb-2 block">{title}</Label>
-    <div className="space-y-2">{children}</div>
+    <Label className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-3 block">{title}</Label>
+    <div className="space-y-2.5">{children}</div>
   </div>
 );
 

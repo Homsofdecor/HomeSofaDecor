@@ -35,18 +35,33 @@ const CTAStrip = ({
   const primaryLabel = ctaLabel ?? (isEnd
     ? (<>Request a Quote <ArrowRight className="h-4 w-4" /></>)
     : (<><Calendar className="h-4 w-4" /> Book Showroom Visit</>));
-  const primaryClassName = `inline-flex items-center justify-center gap-2 rounded-full font-medium px-5 py-3 text-sm transition-colors ${
-    isEnd ? 'bg-white text-primary hover:bg-white/90' : 'bg-primary text-primary-foreground hover:bg-primary/90'
+  const primaryClassName = `inline-flex items-center justify-center gap-2 rounded-full font-semibold px-6 py-3 text-sm transition-all duration-200 active:scale-[0.98] ${
+    isEnd
+      ? 'bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-lg shadow-black/20'
+      : 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm'
   }`;
 
   return (
-    <section className={`my-10 rounded-2xl overflow-hidden ${isEnd ? 'bg-gradient-to-br from-primary to-primary/80 text-primary-foreground' : 'bg-secondary/10 border border-secondary/30'}`}>
-      <div className="px-6 py-8 md:px-10 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+    <section
+      className={`my-12 rounded-3xl overflow-hidden relative ${
+        isEnd
+          ? 'bg-gradient-to-br from-primary via-primary to-[hsl(155_35%_13%)] text-primary-foreground'
+          : 'bg-card border border-border/70 shadow-[0_18px_50px_-32px_rgba(24,46,36,0.45)]'
+      }`}
+    >
+      {isEnd && (
+        <>
+          <div className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-[hsl(36_55%_55%)]/15 blur-2xl" aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-24 -left-10 h-56 w-56 rounded-full bg-[hsl(36_55%_55%)]/10 blur-2xl" aria-hidden="true" />
+        </>
+      )}
+      <div className="relative px-6 py-9 md:px-10 md:py-11 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div className="max-w-xl">
-          <h3 className={`font-heading text-xl md:text-2xl font-bold mb-2 ${isEnd ? 'text-primary-foreground' : 'text-foreground'}`}>
+          <span className={`block h-px w-10 mb-4 ${isEnd ? 'bg-[hsl(36_60%_68%)]' : 'bg-secondary/70'}`} aria-hidden="true" />
+          <h3 className={`font-heading text-2xl md:text-3xl font-semibold mb-2.5 text-balance ${isEnd ? 'text-primary-foreground' : 'text-foreground'}`}>
             {title || defaultTitle}
           </h3>
-          <p className={`text-sm md:text-base ${isEnd ? 'text-primary-foreground/85' : 'text-muted-foreground'}`}>
+          <p className={`text-sm md:text-[15px] leading-relaxed ${isEnd ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>
             {body || defaultBody}
           </p>
         </div>
@@ -56,7 +71,7 @@ const CTAStrip = ({
             target="_blank"
             rel="noopener noreferrer"
             data-cta="whatsapp"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-green-600 hover:bg-green-500 text-white font-medium px-5 py-3 text-sm transition-colors shadow-lg shadow-green-600/30"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1FA855] hover:bg-[#179149] text-white font-semibold px-6 py-3 text-sm transition-all duration-200 shadow-lg shadow-black/15 active:scale-[0.98]"
           >
             <MessageCircle className="h-4 w-4" />
             Chat on WhatsApp

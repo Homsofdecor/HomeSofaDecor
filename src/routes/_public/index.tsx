@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Index from "@/pages/Index";
+import Index from "@/legacy-pages/Index";
 import { getHomePageDataFn } from "@/lib/catalog.functions";
 
 export const Route = createFileRoute("/_public/")({

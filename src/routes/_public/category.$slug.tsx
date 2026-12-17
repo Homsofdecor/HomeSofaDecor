@@ -1,8 +1,8 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import NotFound from "@/pages/NotFound";
+import NotFound from "@/legacy-pages/NotFound";
 import { getCategoryPageFn } from "@/lib/catalog.functions";
 
-import CategoryPage from "@/pages/CategoryPage";
+import CategoryPage from "@/legacy-pages/CategoryPage";
 
 export const Route = createFileRoute("/_public/category/$slug")({
   loader: async ({ params }) => {

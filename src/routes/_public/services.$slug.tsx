@@ -1,9 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import NotFound from "@/pages/NotFound";
+import NotFound from "@/legacy-pages/NotFound";
 import { isServiceSlug } from "@/data/service-slugs";
 
-const ServiceDetail = lazy(() => import("@/pages/ServiceDetail"));
+const ServiceDetail = lazy(() => import("@/legacy-pages/ServiceDetail"));
 
 export const Route = createFileRoute("/_public/services/$slug")({
   loader: ({ params }) => {

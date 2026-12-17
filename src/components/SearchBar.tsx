@@ -5,6 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { Link } from '@/lib/router-compat';
+import OptimizedImage from '@/components/OptimizedImage';
+import { PLACEHOLDER_IMAGES } from '@/lib/placeholders';
 
 interface Result {
   id: string;
@@ -66,7 +68,7 @@ const SearchBar = ({ onClose }: { onClose?: () => void }) => {
           {!loading && results.length === 0 && <p className="p-4 text-sm text-muted-foreground text-center">No products found.</p>}
           {results.map(r => (
             <Link key={r.id} to={`/products/${r.slug}`} onClick={onClose} className="flex gap-3 p-3 hover:bg-muted transition-colors">
-              {r.thumbnail && <img src={r.thumbnail} alt="" className="w-14 h-14 object-cover rounded" loading="lazy" />}
+              <OptimizedImage src={r.thumbnail || PLACEHOLDER_IMAGES.productDefault} fallback={PLACEHOLDER_IMAGES.productDefault} alt="" className="w-14 h-14 object-cover rounded" loading="lazy" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-foreground truncate">{r.name}</p>
                 <p className="text-sm text-secondary font-semibold">₹{Number(r.sale_price || r.price).toLocaleString('en-IN')}</p>

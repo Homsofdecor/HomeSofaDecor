@@ -12,7 +12,7 @@ homsofadecor.com, not just pushed to `main`.
 - **URLs:** `/sofa-manufacturers-hbr-layout-lp`, `/l-shape-sofa-bangalore-lp`,
   `/sofa-sets-bangalore-lp`, thank-you page `/thank-you-sofa`
 - **Fix:** Three mobile-first, no-navigation ad landing pages (shared template
-  `src/pages/ads/AdLandingPage.tsx`) with a lead form, sticky call / WhatsApp / quote
+  `src/legacy-pages/ads/AdLandingPage.tsx`) with a lead form, sticky call / WhatsApp / quote
   bar, FAQ and showroom block. All noindex. Leads save to `enquiries` and email
   `homsofadecor7860@gmail.com` through Resend (`notifyChannel="ads_lp"`). If Resend
   refuses that address (shared `onboarding@resend.dev` sender), the alert falls back
@@ -178,7 +178,7 @@ architecture is correct and working, so I didn't add a redirect (would fight the
 established pattern for no benefit) — the actual bug was that internal links still
 pointed at the non-canonical `/about` instead of following it. Fixed the 4 places
 that did: [Header.tsx](src/components/layout/Header.tsx) desktop + mobile nav,
-[Sitemap.tsx](src/pages/Sitemap.tsx) (the human-readable `/sitemap` page), and
+[Sitemap.tsx](src/legacy-pages/Sitemap.tsx) (the human-readable `/sitemap` page), and
 [gsc.server.ts](src/lib/gsc.server.ts) (the admin Search Console coverage-monitoring
 list, which was watching the alias's indexing status instead of the canonical
 page's). Also fixed `/about`'s own `BreadcrumbSchema` to reference its declared
@@ -845,7 +845,7 @@ CLIENT-INPUTS.md); everything else in this batch is deployable as-is.
     — same message-building logic, just a different delivery call at the end.
   - **Previously called Formspree straight from the browser, now call our
     own server instead** (a mail-sending API key can never live in
-    browser code): [Contact.tsx](src/pages/Contact.tsx),
+    browser code): [Contact.tsx](src/legacy-pages/Contact.tsx),
     [LeadForm.tsx](src/components/forms/LeadForm.tsx),
     [FloatingEnquiry.tsx](src/components/FloatingEnquiry.tsx), and the
     footer newsletter signup
@@ -854,7 +854,7 @@ CLIENT-INPUTS.md); everything else in this batch is deployable as-is.
     ([notify.functions.ts](src/lib/notify.functions.ts)) the same way the
     existing checkout flow already calls its own server functions — same
     established pattern, nothing new invented.
-  - **Admin panel:** [AdminOrderDetail.tsx](src/pages/admin/AdminOrderDetail.tsx)'s
+  - **Admin panel:** [AdminOrderDetail.tsx](src/legacy-pages/admin/AdminOrderDetail.tsx)'s
     order-update notification (status/payment/tracking changes) switched
     to the same path.
   - **Left alone, not touched:** `supabase/functions/place-order/index.ts`
